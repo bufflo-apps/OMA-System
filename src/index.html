@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="lavender">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OMA-System</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="topbar">
+  <div id="pills"></div>
+  <div id="top-right">
+    <button id="miniBtn" title="Mini window">▣ <span data-i18n="mini">Mini</span></button>
+    <select id="themeSel" title="Theme"></select>
+    <button id="langBtn" title="Language">한국어</button>
+    <button id="settingsBtn" title="Settings">⚙</button>
+  </div>
+</header>
+
+<!-- v3 미니 창: 숫자만 작게 + v4 CPU·메모리 두 선 그래프 -->
+<section id="miniView" hidden>
+  <div id="miniHead" data-tauri-drag-region>
+    <span id="miniTitle" data-tauri-drag-region>OMA-System</span>
+    <span id="miniHeadBtns">
+      <button id="pinBtn" data-tauri-drag-region="false" title="Always on top">📌</button>
+      <button id="expandBtn" data-tauri-drag-region="false" title="Expand">⛶ <span data-i18n="expand">Expand</span></button>
+    </span>
+  </div>
+  <div id="miniGrid" data-tauri-drag-region></div>
+  <div id="miniLegend" data-tauri-drag-region><span class="lg"><i class="dot cpuDot"></i><span id="lgCpu">CPU</span></span><span class="lg"><i class="dot memDot"></i><span id="lgMem">Memory</span></span><span id="lgWin">90s</span></div>
+  <canvas id="miniSpark" data-tauri-drag-region></canvas>
+  <div id="miniFoot" data-tauri-drag-region><span data-i18n="miniHint">Drag to move · double-click to expand</span></div>
+</section>
+
+<main>
+  <!-- Monitor -->
+  <section id="view-monitor" class="view">
+    <div id="graphWrap">
+      <canvas id="graph"></canvas>
+      <div id="graphTip" hidden></div>
+      <div id="graphMax"></div>
+      <div id="graphMin"></div>
+    </div>
+    <div id="tempStripWrap"><canvas id="tempStrip"></canvas><span id="tempStripVal"></span></div>
+    <div id="scrubRow">
+      <select id="periodSel" title="Period">
+        <option value="0.0833333">5 min</option>
+        <option value="0.25">15 min</option>
+        <option value="1">1 hour</option>
+        <option value="3">3 hours</option>
+        <option value="24">24 hours</option>
+      </select>
+      <canvas id="overview"></canvas>
+      <input id="scrub" type="range" min="0" max="100" value="100" title="Time scrubber">
+      <span id="scrubTime"></span>
+      <button id="liveBtn" hidden>Live</button>
+    </div>
+    <div id="listHead">
+      <label id="searchBox">🔍 <input id="search" type="search" placeholder="Search app"></label>
+      <label id="sortBox"><span data-i18n="sortBy">Sort by</span>
+        <select id="sortSel">
+          <option value="cpu">CPU</option>
+          <option value="mem">Memory</option>
+          <option value="disk">Disk</option>
+          <option value="net">Network</option>
+          <option value="name">Name</option>
+        </select>
+      </label>
+    </div>
+    <h3 id="usageTitle">CPU Usage</h3>
+    <div id="appList"></div>
+  </section>
+
+  <!-- Apps -->
+  <section id="view-apps" class="view" hidden>
+    <label id="searchBox2">🔍 <input id="search2" type="search" placeholder="Search app"></label>
+    <div id="appsFilters">
+      <select id="actFilter">
+        <option value="all">Activities</option>
+        <option value="camera">Camera</option>
+        <option value="mic">Microphone</option>
+        <option value="net">Network</option>
+      </select>
+      <button id="disabledBtn" title="Show apps with autostart disabled / masked">Disabled</button>
+      <span id="appsNote"></span>
+    </div>
+    <div id="appsGroups"></div>
+  </section>
+
+  <!-- Customization -->
+  <section id="view-custom" class="view" hidden>
+    <h3 data-i18n="customization">Customization</h3>
+    <div class="form">
+      <label><span data-i18n="theme">Theme</span><select id="cTheme"></select></label>
+      <label><span data-i18n="language">Language</span>
+        <select id="cLang"><option value="en">English</option><option value="ko">한국어</option></select></label>
+      <label><span data-i18n="refresh">Refresh (sec)</span>
+        <input id="cRefresh" type="number" min="1" max="10" step="1"></label>
+      <label><span data-i18n="period">Graph period (hours)</span>
+        <select id="cPeriod"><option>0.25</option><option>1</option><option>3</option><option>24</option></select></label>
+      <label><span data-i18n="cpuAlert">CPU alert threshold (%)</span>
+        <input id="cCpuAlert" type="number" min="10" max="100"></label>
+      <label><span data-i18n="tempAlert">Temperature alert threshold (°C)</span>
+        <input id="cTempAlert" type="number" min="40" max="120"></label>
+      <button id="cSave" data-i18n="save">Save</button>
+      <p id="cMsg"></p>
+    </div>
+  </section>
+
+  <!-- Events -->
+  <section id="view-events" class="view" hidden>
+    <div id="eventsHead">
+      <h3 data-i18n="events">Events</h3>
+      <button id="clearEvents" data-i18n="clear">Clear</button>
+    </div>
+    <div id="eventList"></div>
+  </section>
+</main>
+
+<!-- App detail drawer -->
+<aside id="drawer" hidden>
+  <div id="drawerHead"><span id="dName"></span><button id="dClose">✕</button></div>
+  <div id="dActions">
+    <button id="dKill">⛔<span>Kill</span></button>
+    <button id="dDisable">🚫<span>Disable</span></button>
+    <button id="dBlock">🌐<span>Block</span></button>
+    <button id="dMore">…<span>More</span></button>
+  </div>
+  <div id="dMoreMenu" hidden>
+    <button id="dOpenLoc"></button>
+    <button id="dCopyPath"></button>
+    <label id="dNiceLabel"><span></span>
+      <select id="dNice">
+        <option value="10">10 (low)</option>
+        <option value="5">5</option>
+        <option value="0" selected>0 (normal)</option>
+        <option value="-5">-5 (high, may need admin)</option>
+      </select>
+      <button id="dNiceApply"></button>
+    </label>
+  </div>
+  <div class="card"><h4 data-i18n="resource">Resource Usage</h4><div id="dRes"></div></div>
+  <div class="card"><h4>About</h4><p id="dAbout"></p></div>
+  <div class="card"><h4 data-i18n="activities">App Activities</h4><div id="dAct"></div></div>
+  <div class="card"><h4 data-i18n="fileInfo">File info</h4><div id="dFile"></div></div>
+  <p id="dMsg"></p>
+</aside>
+
+<nav id="bottomNav">
+  <button data-view="monitor" class="active"><span class="navIcon">〰</span><span data-i18n="monitor">Monitor</span></button>
+  <button data-view="apps"><span class="navIcon">▦</span><span data-i18n="apps">Apps</span></button>
+  <button data-view="custom"><span class="navIcon">🎛</span><span data-i18n="customization">Customization</span></button>
+  <button data-view="events"><span class="navIcon">▤</span><span data-i18n="events">Events</span><span id="eventBadge" hidden></span></button>
+</nav>
+
+<div id="confirmOverlay" hidden>
+  <div id="confirmBox" role="alertdialog" aria-modal="true">
+    <p id="confirmMsg"></p>
+    <div id="confirmBtns">
+      <button id="confirmCancel">Cancel</button>
+      <button id="confirmOk">OK</button>
+    </div>
+  </div>
+</div>
+
+<div id="version">omasystem-v7 · v0.7.0</div>
+<script src="app.js"></script>
+</body>
+</html>
