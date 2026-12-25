@@ -1,11 +1,11 @@
 {
- "slug": "bufflosystem",
+ "slug": "omasystem",
  "name": "OMA-System",
  "repo_name": "OMA-System",
  "kind": "linux",
  "version": "v7",
  "display_version": "0.7.0",
- "released_at": "2026-12-24",
+ "released_at": "2026-12-25",
  "summary": "Existing design/menus/features kept; pastel/caramel progress status window added.",
  "category": "데스크톱·유틸리티",
  "title_ko": "OMA-System",
