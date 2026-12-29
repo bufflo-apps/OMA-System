@@ -1,0 +1,1 @@
+fn main(){let h=omasysteminformer_core::hw_status();for t in &h.temps{println!("{} {} {} {:.1}C",t.kind,t.name,t.label,t.celsius)}for i in &h.ifaces{println!("net {} {} link={} rx={} tx={}",i.name,i.state,i.link_mbps,i.rx_bytes,i.tx_bytes)}}

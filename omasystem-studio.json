@@ -1,0 +1,89 @@
+{
+  "apps": [
+    {
+      "id": "bufflosystem",
+      "name": "OMA-System",
+      "kind": "desktop",
+      "latest": "v14",
+      "zip_prefix": "omasystem",
+      "github": "",
+      "site": "",
+      "links": [],
+      "alarm_seen_version": "",
+      "last_run_method": "",
+      "design": "Existing design/menus/features kept; pastel/caramel progress status window added.",
+      "features": [
+        "OMA-SystemInfo integrated as Info tab: per-core CPU, memory/swap detail, disk I/O, network totals, hostname/OS/kernel, copyable summary",
+        "Battery, all disks/mounts, all hwmon sensors (temp/fan/voltage/power), network interfaces with IP/Wi-Fi signal, GPU detail (VRAM/power/clock), SMART via smartctl",
+        "Process list with tree/flat, search, sort, pause/resume/kill",
+        "systemd services (user+system) start/stop/restart/enable/disable, autostart list on/off",
+        "Threshold alerts CPU/memory/disk/temperature/battery with desktop notifications, history export CSV/JSON to Downloads",
+        "Real RAM Top 10 by PSS (smaps_rollup, grouped by executable, RSS fallback counted)",
+        "Unused-cache reclaim every 10 min via systemd timer (one pkexec approval, removable, status last/next) + reclaim now",
+        "Mini window: shrink to about quarter size (작게 줄이기 button top bar + RAM panel), always-on-top pin, drag to move, double-click/Expand to restore, state saved",
+        "포트 탭: 포트별 사용 프로그램·듣는 포트만·검색·종료·강제 종료",
+        "정렬: 포트 머리글 클릭, 프로세스 정렬 방향",
+        "CPU·GPU·디스크 온도 카드, 네트워크 인터페이스별 속도·상태·누적 현황"
+      ],
+      "memo": "OMA-System v11: RAM Top 10 + reclaim kept on first screen; mini shrink button made prominent (작게 줄이기, top bar + RAM panel). PC build/run not yet confirmed.",
+      "versions": [
+        {
+          "version": "v6",
+          "date": "2026-12-23",
+          "blocked": false,
+          "memo": "",
+          "note": "v6: progress status window (task/current item/real % or indeterminate, done/total) + completion/failure notifications for long work; preview/confirm and design unchanged. v5 do not build. PC build/run not yet confirmed."
+        },
+        {
+          "version": "v7",
+          "date": "2026-12-24",
+          "note": "Display name unified to OMA-System (OMA- distribution naming). No functional change."
+        },
+        {
+          "version": "v8",
+          "date": "2026-12-28",
+          "blocked": false,
+          "memo": "",
+          "note": "v8: OMA-SystemInfo integrated (Info tab) + battery, all mounts, all sensors, interfaces, GPU detail, SMART, process tree/search/sort/pause, systemd services + autostart management, threshold desktop alerts, history CSV/JSON export. v7 do not build."
+        },
+        {
+          "version": "v9",
+          "date": "2026-12-29",
+          "blocked": false,
+          "memo": "",
+          "note": "v9: real RAM Top 10 by PSS (smaps_rollup grouped by executable, RSS fallback shown) + unused-cache reclaim every 10 min (sync+drop_caches=3, systemd timer installed by one pkexec approval, status last/next, remove, reclaim now)."
+        },
+        {
+          "version": "v10",
+          "date": "2026-12-29",
+          "blocked": false,
+          "memo": "",
+          "note": "v10: RAM Top 10 + reclaim buttons moved to first screen (Monitor top), visible without opening Info tab."
+        },
+        {
+          "version": "v11",
+          "date": "2026-12-29",
+          "status": "최신",
+          "blocked": false,
+          "memo": "",
+          "note": "v11: mini shrink (작게 줄이기) button prominent in top bar and RAM panel; RAM Top 10 + reclaim kept on first screen. Mini window itself (quarter size, pin, drag, expand) unchanged from v3-v5."
+        },
+        {
+          "version": "v12",
+          "date": "2026-12-29",
+          "note": "System+SystemInfo+SystemInformer 통합, 포트 탭과 정렬 추가."
+        },
+        {
+          "version": "v13",
+          "date": "2026-12-29",
+          "note": "메모리·속도 최적화, 화면 깨짐 수정."
+        },
+        {
+          "version": "v14",
+          "date": "2026-12-29",
+          "note": "CPU/GPU/디스크 온도, 네트워크 속도·현황 추가."
+        }
+      ]
+    }
+  ]
+}
